@@ -1,23 +1,33 @@
 import logo from './logo.svg';
+import { useState } from 'react';
 import './App.css';
 
 function App() {
-  return (
+  let [counter, setCounter] = useState (15)
+  // let counter = 15
+  const addVlaue=()=>{
+     if (counter < 20) {
+    console.log("Clicked", counter);
+    counter = counter + 1
+    setCounter(counter)
+    }else{
+      console.log("Counter value is less than 20")
+    }
+  }
+  const removeValue = ()=>{
+    if (counter > 0) {
+    setCounter(counter-1)
+    }else{
+      console.log("Counter value is greater than 0")
+    }
+  }
+    return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+   <h1>Code Aur React </h1>
+<h2>Counter value: {counter}</h2>
+<br/>
+<button onClick={addVlaue}>Add Value {counter}</button>
+<button onClick={removeValue}>Remove Value</button>
     </div>
   );
 }
